@@ -1,0 +1,4 @@
+interface:
+  display_name: Trading Card Skill
+  short_description: Create polished trading cards with required stats and rarity.
+  default_prompt: Create a polished trading card with a top name banner, colorful image area, Power, Speed, Creativity stats, a one-sentence description, and a Common, Rare, or Legendary rarity badge.

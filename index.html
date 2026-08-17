@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charizard Trading Card | Mythical Creatures</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #241b07;
+      --gold: #ffbd38;
+      --yellow: #ffe08a;
+      --orange: #ef562d;
+      --cream: #fff5e3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 15% 15%, #8e3020 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 75%, #8e3020 0 1px, transparent 2px),
+        linear-gradient(135deg, #3a1723, #171523 65%, #0d1322);
+      color: var(--ink);
+    }
+
+    .collection {
+      width: min(100%, 1220px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      width: min(100%, 390px);
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #ffe27a;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #ffe2a1, #c54a22 52%, #ffd16c);
+      box-shadow: 0 24px 70px #050912aa, 0 0 0 8px #0d1424, 0 0 40px #ffd43b44;
+    }
+
+    .card.venusaur {
+      border-color: #b8e58a;
+      background: linear-gradient(145deg, #e6f8ae, #3c8b52 52%, #b5dc7d);
+      box-shadow: 0 24px 70px #050912aa, 0 0 0 8px #0d1424, 0 0 40px #71d17844;
+    }
+
+    .card.venusaur .name-banner {
+      background: linear-gradient(100deg, #3d884f, #a8d76e 52%, #e7ef91);
+    }
+
+    .card.venusaur .image-area {
+      background: radial-gradient(circle at 50% 45%, #efffc0 0 18%, transparent 45%),
+        linear-gradient(145deg, #8fd48a, #328879 62%, #254c5a);
+    }
+
+    .card.venusaur .image-area::after { content: "🌿  ✦  🌿"; }
+
+    .card.blastoise {
+      border-color: #9ddff2;
+      background: linear-gradient(145deg, #bdefff, #2872a0 52%, #8dcfe5);
+      box-shadow: 0 24px 70px #050912aa, 0 0 0 8px #0d1424, 0 0 40px #54c9ed44;
+    }
+
+    .card.blastoise .name-banner {
+      background: linear-gradient(100deg, #24628f, #5dbbd8 52%, #c1eff3);
+    }
+
+    .card.blastoise .image-area {
+      background: radial-gradient(circle at 50% 45%, #d9fbff 0 18%, transparent 45%),
+        linear-gradient(145deg, #62cfe1, #277bb0 62%, #273d82);
+    }
+
+    .card.blastoise .image-area::after { content: "💧  ✦  💧"; }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid #fff9c9aa;
+      border-radius: 21px;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      background: var(--cream);
+    }
+
+    .name-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      background: linear-gradient(100deg, #dc3f26, #ff9d39 52%, #ffd15b);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    h1 { margin: 0; font-size: clamp(2rem, 9vw, 2.8rem); letter-spacing: -0.06em; line-height: 1; }
+    .type { font-size: 0.9rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .image-area {
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      position: relative;
+        background: radial-gradient(circle at 50% 45%, #fff1b0 0 18%, transparent 45%),
+        linear-gradient(145deg, #ffb347, #d33b27 62%, #571d3c);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .image-area::after {
+      content: "🔥  ✦  🔥";
+      position: absolute;
+      inset: auto 0 16px;
+      text-align: center;
+      color: #ffe7a0;
+      font-size: 1.5rem;
+      letter-spacing: 0.65em;
+      opacity: 0.9;
+    }
+
+    .pokemon { position: relative; z-index: 1; font-size: 9rem; filter: drop-shadow(0 15px 8px #172d5b88); }
+
+    .content { padding: 18px; }
+    .rarity-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .rarity { padding: 7px 13px; border: 2px solid var(--ink); border-radius: 999px; background: #fff0a1; font-size: 0.82rem; font-weight: 950; letter-spacing: 0.1em; text-transform: uppercase; }
+    .edition { font-size: 0.78rem; font-weight: 800; opacity: 0.65; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 17px; }
+    .stat { padding: 11px 6px; text-align: center; border: 2px solid var(--ink); border-radius: 13px; background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+    .stat strong { display: block; font-size: 1.45rem; line-height: 1; }
+    .stat span { display: block; margin-top: 6px; font-size: 0.68rem; font-weight: 950; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .description { margin: 0; font-size: 1.03rem; font-weight: 650; line-height: 1.5; }
+    .spark { color: var(--orange); }
+
+    @media (max-width: 1100px) {
+      .collection { grid-template-columns: repeat(2, minmax(0, 390px)); justify-content: center; }
+    }
+
+    @media (max-width: 720px) {
+      .collection { grid-template-columns: minmax(0, 390px); justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="collection" aria-label="Mythical Creatures trading card collection">
+    <article class="card" aria-label="Charizard trading card from the Mythical Creatures theme">
+    <div class="card-inner">
+      <header class="name-banner">
+        <h1>Charizard</h1>
+        <span class="type">Mythical Creature</span>
+      </header>
+
+      <section class="image-area" aria-label="Colorful Charizard image area">
+        <div class="pokemon" role="img" aria-label="Charizard emoji">🔥🐉</div>
+      </section>
+
+      <section class="content">
+        <div class="rarity-row">
+          <span class="rarity">Legendary</span>
+          <span class="edition">MYTHICAL CREATURES <span class="spark">✦</span></span>
+        </div>
+
+        <div class="stats" aria-label="Charizard stats">
+          <div class="stat"><strong>98</strong><span>Power</span></div>
+          <div class="stat"><strong>89</strong><span>Speed</span></div>
+          <div class="stat"><strong>94</strong><span>Creativity</span></div>
+        </div>
+
+        <p class="description">Charizard commands the mountain skies with blazing wings, fierce courage, and a legendary dragon’s spirit.</p>
+      </section>
+    </div>
+    </article>
+
+    <article class="card venusaur" aria-label="Venusaur trading card from the Mythical Creatures theme">
+      <div class="card-inner">
+        <header class="name-banner">
+          <h1>Venusaur</h1>
+          <span class="type">Mythical Creature</span>
+        </header>
+
+        <section class="image-area" aria-label="Colorful Venusaur image area">
+          <div class="pokemon" role="img" aria-label="Venusaur emoji">🌿🐸</div>
+        </section>
+
+        <section class="content">
+          <div class="rarity-row">
+            <span class="rarity">Rare</span>
+            <span class="edition">MYTHICAL CREATURES <span class="spark">✦</span></span>
+          </div>
+
+          <div class="stats" aria-label="Venusaur stats">
+            <div class="stat"><strong>92</strong><span>Power</span></div>
+            <div class="stat"><strong>76</strong><span>Speed</span></div>
+            <div class="stat"><strong>97</strong><span>Creativity</span></div>
+          </div>
+
+          <p class="description">Venusaur channels ancient forest energy through its giant bloom to protect every creature in its path.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="card blastoise" aria-label="Blastoise trading card from the Mythical Creatures theme">
+      <div class="card-inner">
+        <header class="name-banner">
+          <h1>Blastoise</h1>
+          <span class="type">Mythical Creature</span>
+        </header>
+
+        <section class="image-area" aria-label="Colorful Blastoise image area">
+          <div class="pokemon" role="img" aria-label="Blastoise emoji">💧🐢</div>
+        </section>
+
+        <section class="content">
+          <div class="rarity-row">
+            <span class="rarity">Rare</span>
+            <span class="edition">MYTHICAL CREATURES <span class="spark">✦</span></span>
+          </div>
+
+          <div class="stats" aria-label="Blastoise stats">
+            <div class="stat"><strong>95</strong><span>Power</span></div>
+            <div class="stat"><strong>82</strong><span>Speed</span></div>
+            <div class="stat"><strong>88</strong><span>Creativity</span></div>
+          </div>
+
+          <p class="description">Blastoise steers the tide with unstoppable water cannons and the calm confidence of a legendary guardian.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
