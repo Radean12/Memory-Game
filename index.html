@@ -586,18 +586,31 @@
   const result = document.createElement('section'); result.className = 'result-screen'; result.hidden = true;
   result.innerHTML = `<div class="result-panel"><div class="win-icon">🏆✨</div><h2 id="result-title">You Won!</h2><p id="result-text"></p><button class="reset-button" id="new-game" type="button">New Game &amp; Reshuffle</button></div>`; document.body.append(result);
   let first = null, locked = false, matches = 0, moves = 0, seconds = 0, timer;
+  let bossActive = false, bossPairs = [], bossMatches = 0;
   const timerDisplay = document.querySelector('#timer-display');
   function shuffle() { cards.sort(() => Math.random() - .5).forEach(c => board.append(c)); }
   function reveal(card) {
     if (locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    if (bossActive && !bossPairs.includes(Number(card.dataset.pair))) return;
     card.classList.add('flipped');
     if (!first) { first = card; return; }
     locked = true; const second = card; moves++;
-    if (first.dataset.pair === second.dataset.pair) { first.classList.add('matched'); second.classList.add('matched'); matches++; first = null; locked = false; if (matches >= 7) cards.filter(c => !c.classList.contains('matched')).forEach(c => c.classList.add('dramatic')); if (matches === 9) finish(true); }
+    if (first.dataset.pair === second.dataset.pair) {
+      first.classList.add('matched'); second.classList.add('matched'); first = null; locked = false;
+      if (bossActive) { bossMatches++; status.textContent = `Boss round: ${bossMatches} of 2 pairs found.`; if (bossMatches === 2) finish(true); }
+      else { matches++; if (matches >= 7) cards.filter(c => !c.classList.contains('matched')).forEach(c => c.classList.add('dramatic')); if (matches === 9) beginBossOrFinish(); }
+    } else if (bossActive) { finish(false); }
     else { setTimeout(() => { first.classList.remove('flipped'); second.classList.remove('flipped'); first = null; locked = false; }, 750); }
   }
+  function beginBossOrFinish() {
+    if (!document.querySelector('#boss-mode').checked) return finish(true);
+    bossActive = true; bossMatches = 0;
+    bossPairs = [...new Set(cards.map(card => Number(card.dataset.pair)))].sort(() => Math.random() - .5).slice(0, 2);
+    cards.filter(card => bossPairs.includes(Number(card.dataset.pair))).forEach(card => { card.classList.remove('matched', 'flipped'); card.classList.add('dramatic'); });
+    status.textContent = 'BOSS ROUND! Match both marked pairs — one mistake loses the game.';
+  }
   function finish(won) { clearInterval(timer); timer = null; setup.hidden = true; setup.style.display = 'none'; timerDisplay.textContent = won ? 'Round complete' : 'Time is up'; result.hidden = false; result.style.display = 'grid'; result.querySelector('#result-title').textContent = won ? 'You Won!' : 'You Lost'; result.querySelector('#result-text').textContent = won ? `All 9 pairs found in ${moves} moves${document.querySelector('#timed').checked ? ` with ${seconds} seconds left` : ''}!` : 'The clock reached zero before all matches were found.'; }
-  function start() { clearInterval(timer); timer = null; setup.hidden = true; setup.style.display = 'none'; result.hidden = true; result.style.display = 'none'; first = null; locked = false; matches = 0; moves = 0; seconds = 0; cards.forEach(c => c.classList.remove('flipped','matched','dramatic')); shuffle(); const timed = document.querySelector('#timed').checked; if (timed) { seconds = Math.max(1, Number(document.querySelector('#minutes').value) * 60); timerDisplay.textContent = `Time left: ${formatTime(seconds)}`; timer = setInterval(() => { if (seconds <= 0) return finish(false); seconds -= 1; timerDisplay.textContent = `Time left: ${formatTime(seconds)}`; if (seconds === 0) finish(false); }, 1000); } else { timerDisplay.textContent = 'No time limit'; } status.textContent = 'Find all 9 pairs.'; }
+  function start() { clearInterval(timer); timer = null; setup.hidden = true; setup.style.display = 'none'; result.hidden = true; result.style.display = 'none'; first = null; locked = false; matches = 0; moves = 0; seconds = 0; bossActive = false; bossPairs = []; bossMatches = 0; cards.forEach(c => c.classList.remove('flipped','matched','dramatic')); shuffle(); const timed = document.querySelector('#timed').checked; if (timed) { seconds = Math.max(1, Number(document.querySelector('#minutes').value) * 60); timerDisplay.textContent = `Time left: ${formatTime(seconds)}`; timer = setInterval(() => { if (seconds <= 0) return finish(false); seconds -= 1; timerDisplay.textContent = `Time left: ${formatTime(seconds)}`; if (seconds === 0) finish(false); }, 1000); } else { timerDisplay.textContent = 'No time limit'; } status.textContent = 'Find all 9 pairs.'; }
   function formatTime(value) { const minutes = Math.floor(value / 60); const secs = String(value % 60).padStart(2, '0'); return `${minutes}:${secs}`; }
   cards.forEach(c => { c.addEventListener('click', () => reveal(c)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(c); } }); });
   function returnToSetup() {
