@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Charizard Trading Card | Mythical Creatures</title>
+  <title>Mythical Creatures Match Game</title>
   <style>
     :root {
       color-scheme: dark;
@@ -83,6 +83,44 @@
 
     .card.blastoise .image-area::after { content: "💧  ✦  💧"; }
 
+    .card.charmander {
+      border-color: #ffb26d;
+      background: linear-gradient(145deg, #ffd2a1, #c34b28 52%, #ffad57);
+    }
+
+    .card.charmander .name-banner { background: linear-gradient(100deg, #bf3d25, #f17a35 52%, #ffc45d); }
+    .card.charmander .image-area { background: radial-gradient(circle at 50% 45%, #fff1b0 0 18%, transparent 45%), linear-gradient(145deg, #ffca68, #dd512d 62%, #572442); }
+    .card.charmander .image-area::after { content: "🔥  ✦  🔥"; }
+
+    .card.bulbasaur {
+      border-color: #a7dd8b;
+      background: linear-gradient(145deg, #dbf4ae, #4c9452 52%, #a6d77f);
+    }
+
+    .card.bulbasaur .name-banner { background: linear-gradient(100deg, #3e8551, #8bc768 52%, #dbe88b); }
+    .card.bulbasaur .image-area { background: radial-gradient(circle at 50% 45%, #efffc0 0 18%, transparent 45%), linear-gradient(145deg, #a7dc82, #3d9977 62%, #294b5d); }
+    .card.bulbasaur .image-area::after { content: "🌱  ✦  🌱"; }
+
+    .card.squirtle {
+      border-color: #9cddf1;
+      background: linear-gradient(145deg, #c8f4fa, #2b76a0 52%, #8dd6e5);
+    }
+
+    .card.squirtle .name-banner { background: linear-gradient(100deg, #27658e, #66c4dc 52%, #c9f0ee); }
+    .card.squirtle .image-area { background: radial-gradient(circle at 50% 45%, #d9fbff 0 18%, transparent 45%), linear-gradient(145deg, #6ed5df, #3286b2 62%, #283e7c); }
+    .card.squirtle .image-area::after { content: "💦  ✦  💦"; }
+
+    /* Every card shares the same golden outer frame. */
+    .card,
+    .card.venusaur,
+    .card.blastoise,
+    .card.charmander,
+    .card.bulbasaur,
+    .card.squirtle {
+      border-color: #ffd43b;
+      background: linear-gradient(145deg, #ffe9a3, #d89324 52%, #ffe083);
+    }
+
     .card::before {
       content: "";
       position: absolute;
@@ -99,6 +137,84 @@
       border-radius: 20px;
       background: var(--cream);
     }
+
+    .game-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: #fff9df;
+    }
+
+    .game-header h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .game-header p { margin: 6px 0 0; color: #f7dca8; font-size: 1rem; }
+    .game-status { min-height: 1.5em; margin: 0; font-weight: 850; color: #ffe27a; text-align: right; }
+    #timer-display { font-variant-numeric: tabular-nums; font-size: 1.25rem; letter-spacing: 0.04em; }
+
+    .reset-button {
+      margin-top: 10px;
+      padding: 11px 18px;
+      border: 2px solid #241b07;
+      border-radius: 999px;
+      background: #ffd43b;
+      color: #241b07;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+      box-shadow: 3px 3px 0 #241b07;
+    }
+
+    .reset-button:hover { background: #fff0a1; transform: translateY(-2px); box-shadow: 3px 5px 0 #241b07; }
+    .reset-button:active { transform: translateY(1px); box-shadow: 1px 2px 0 #241b07; }
+
+    .game-card { cursor: pointer; perspective: 1200px; transition: transform 180ms ease; }
+    .game-card { height: 650px; }
+    .game-card:hover { transform: translateY(-4px); }
+    .game-card > .card-inner, .card-back { backface-visibility: hidden; transition: transform 450ms cubic-bezier(.2,.75,.25,1); }
+    .game-card > .card-inner { transform: rotateY(180deg); }
+    .game-card > .card-inner { height: 100%; }
+    .game-card.flipped > .card-inner, .game-card.matched > .card-inner { transform: rotateY(0); }
+    .card-back {
+      position: absolute;
+      inset: 10px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffe27a;
+      border-radius: 20px;
+      background: #050505;
+      color: #ffd83d;
+      font-size: 4.5rem;
+      line-height: 1;
+      box-shadow: none;
+      transform: rotateY(0);
+    }
+    .game-card.flipped > .card-back, .game-card.matched > .card-back { transform: rotateY(-180deg); }
+    .game-card.matched { cursor: default; }
+    .game-card.matched::after { content: "✓"; position: absolute; top: 18px; right: 20px; z-index: 4; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #d8ff8a; color: #183e28; font-weight: 950; }
+    .game-card .content { flex: 1; }
+    .game-card > .card-inner { display: flex; flex-direction: column; }
+
+    .win-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #090b16cc;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    .win-screen.visible { opacity: 1; pointer-events: auto; }
+    .win-panel { width: min(100%, 460px); padding: 42px 30px 34px; text-align: center; border: 4px solid #ffd43b; border-radius: 30px; background: linear-gradient(145deg, #fff6a8, #f7a83b); color: #241b07; box-shadow: 0 24px 90px #000b, 0 0 0 8px #17152a; }
+    .win-icon { font-size: 4rem; line-height: 1; }
+    .win-panel h2 { margin: 14px 0 8px; font-size: clamp(2.5rem, 10vw, 4rem); letter-spacing: -0.06em; }
+    .win-panel p { margin: 0 0 24px; font-size: 1.15rem; font-weight: 750; }
+    .win-panel .reset-button { margin-top: 0; font-size: 1rem; }
 
     .name-banner {
       display: flex;
@@ -160,6 +276,17 @@
 </head>
 <body>
   <main class="collection" aria-label="Mythical Creatures trading card collection">
+    <header class="game-header">
+      <div>
+        <h2>Mythical Creatures Match</h2>
+        <p>Flip two cards to find each evolution match.</p>
+      </div>
+      <div>
+        <p class="game-status" id="game-status" role="status" aria-live="polite">Find all 9 pairs.</p>
+        <p class="game-status" id="timer-display" aria-live="polite">No time limit</p>
+        <button class="reset-button" id="reset-game" type="button">Reset &amp; Shuffle</button>
+      </div>
+    </header>
     <article class="card" aria-label="Charizard trading card from the Mythical Creatures theme">
     <div class="card-inner">
       <header class="name-banner">
@@ -188,6 +315,18 @@
     </div>
     </article>
 
+    <article class="card charmander" aria-label="Charmander matching card">
+      <div class="card-inner">
+        <header class="name-banner"><h1>Charmander</h1><span class="type">Mythical Creature</span></header>
+        <section class="image-area" aria-label="Colorful Charmander image area"><div class="pokemon" role="img" aria-label="Charmander emoji">🔥🦎</div></section>
+        <section class="content">
+          <div class="rarity-row"><span class="rarity">Common</span><span class="edition">MYTHICAL CREATURES <span class="spark">✦</span></span></div>
+          <div class="stats" aria-label="Charmander stats"><div class="stat"><strong>71</strong><span>Power</span></div><div class="stat"><strong>84</strong><span>Speed</span></div><div class="stat"><strong>86</strong><span>Creativity</span></div></div>
+          <p class="description">Charmander carries a tiny flame of promise that grows brighter with every brave adventure.</p>
+        </section>
+      </div>
+    </article>
+
     <article class="card venusaur" aria-label="Venusaur trading card from the Mythical Creatures theme">
       <div class="card-inner">
         <header class="name-banner">
@@ -212,6 +351,18 @@
           </div>
 
           <p class="description">Venusaur channels ancient forest energy through its giant bloom to protect every creature in its path.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="card bulbasaur" aria-label="Bulbasaur matching card">
+      <div class="card-inner">
+        <header class="name-banner"><h1>Bulbasaur</h1><span class="type">Mythical Creature</span></header>
+        <section class="image-area" aria-label="Colorful Bulbasaur image area"><div class="pokemon" role="img" aria-label="Bulbasaur emoji">🌱🐸</div></section>
+        <section class="content">
+          <div class="rarity-row"><span class="rarity">Common</span><span class="edition">MYTHICAL CREATURES <span class="spark">✦</span></span></div>
+          <div class="stats" aria-label="Bulbasaur stats"><div class="stat"><strong>68</strong><span>Power</span></div><div class="stat"><strong>73</strong><span>Speed</span></div><div class="stat"><strong>90</strong><span>Creativity</span></div></div>
+          <p class="description">Bulbasaur nurtures a mysterious seed on its back, drawing gentle strength from the living forest.</p>
         </section>
       </div>
     </article>
@@ -243,6 +394,234 @@
         </section>
       </div>
     </article>
+
+    <article class="card squirtle" aria-label="Squirtle matching card">
+      <div class="card-inner">
+        <header class="name-banner"><h1>Squirtle</h1><span class="type">Mythical Creature</span></header>
+        <section class="image-area" aria-label="Colorful Squirtle image area"><div class="pokemon" role="img" aria-label="Squirtle emoji">💦🐢</div></section>
+        <section class="content">
+          <div class="rarity-row"><span class="rarity">Common</span><span class="edition">MYTHICAL CREATURES <span class="spark">✦</span></span></div>
+          <div class="stats" aria-label="Squirtle stats"><div class="stat"><strong>65</strong><span>Power</span></div><div class="stat"><strong>79</strong><span>Speed</span></div><div class="stat"><strong>82</strong><span>Creativity</span></div></div>
+          <p class="description">Squirtle slips through danger with a playful splash and a shell built for surprising strength.</p>
+        </section>
+      </div>
+    </article>
   </main>
+  <section class="win-screen" id="win-screen" aria-hidden="true" aria-labelledby="win-title">
+    <div class="win-panel" role="dialog" aria-modal="true">
+      <div class="win-icon" aria-hidden="true">🏆✨</div>
+      <h2 id="win-title">You Won!</h2>
+      <p id="win-summary">You found all 3 mythical matches.</p>
+      <button class="reset-button" id="play-again" type="button">Play Again</button>
+    </div>
+  </section>
+  <script>
+    const board = document.querySelector('.collection');
+    const cards = [...board.querySelectorAll('.card')];
+    const status = document.querySelector('#game-status');
+    const resetButton = document.querySelector('#reset-game');
+    const winScreen = document.querySelector('#win-screen');
+    const playAgain = document.querySelector('#play-again');
+    const winSummary = document.querySelector('#win-summary');
+    const pairNames = {
+      Charizard: 'fire', Charmander: 'fire',
+      Venusaur: 'leaf', Bulbasaur: 'leaf',
+      Blastoise: 'water', Squirtle: 'water'
+    };
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let matchedCount = 0;
+    let moves = 0;
+
+    cards.forEach((card) => {
+      const name = card.querySelector('h1').textContent.trim();
+      card.classList.add('game-card');
+      card.dataset.pair = pairNames[name];
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Face-down ${name} card`);
+
+      const back = document.createElement('div');
+      back.className = 'card-back';
+      back.setAttribute('aria-hidden', 'true');
+      back.textContent = '★';
+      card.append(back);
+    });
+
+    function shuffleCards() {
+      [...board.querySelectorAll('.game-card')]
+        .sort(() => Math.random() - 0.5)
+        .forEach((card) => board.append(card));
+    }
+
+    function flipBack() {
+      firstCard?.classList.remove('flipped');
+      secondCard?.classList.remove('flipped');
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+      status.textContent = 'Try another pair.';
+    }
+
+    function chooseCard(card) {
+      if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      card.classList.add('flipped');
+      card.setAttribute('aria-label', `${card.querySelector('h1').textContent} card revealed`);
+
+      if (!firstCard) {
+        firstCard = card;
+        status.textContent = 'Choose one more card.';
+        return;
+      }
+
+      secondCard = card;
+      lockBoard = true;
+      moves += 1;
+      if (firstCard.dataset.pair === secondCard.dataset.pair) {
+        firstCard.classList.add('matched');
+        secondCard.classList.add('matched');
+        firstCard = null;
+        secondCard = null;
+        lockBoard = false;
+        matchedCount += 1;
+        status.textContent = matchedCount === 3 ? 'You won! 🎉' : `${matchedCount} of 3 matches found.`;
+        if (matchedCount === 3) {
+          winSummary.textContent = `You found all 3 mythical matches in ${moves} ${moves === 1 ? 'move' : 'moves'}!`;
+          winScreen.classList.add('visible');
+          winScreen.setAttribute('aria-hidden', 'false');
+        }
+      } else {
+        status.textContent = 'Not a match — flipping back…';
+        window.setTimeout(flipBack, 850);
+      }
+    }
+
+    function resetGame() {
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+      matchedCount = 0;
+      moves = 0;
+      winScreen.classList.remove('visible');
+      winScreen.setAttribute('aria-hidden', 'true');
+      cards.forEach((card) => {
+        card.classList.remove('flipped', 'matched');
+        const name = card.querySelector('h1').textContent.trim();
+        card.setAttribute('aria-label', `Face-down ${name} card`);
+      });
+      shuffleCards();
+      status.textContent = 'Find all 3 pairs.';
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => chooseCard(card));
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          chooseCard(card);
+        }
+      });
+    });
+    resetButton.addEventListener('click', resetGame);
+    playAgain.addEventListener('click', resetGame);
+    shuffleCards();
+  </script>
+<style>
+  .collection { width: min(100%, 1500px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .game-card { height: 455px; }
+  .game-card .image-area { min-height: 145px; }
+  .game-card .pokemon { font-size: 5.5rem; }
+  .game-card .content { padding: 12px; }
+  .game-card .rarity-row { margin-bottom: 10px; }
+  .game-card .rarity { padding: 5px 9px; font-size: 0.68rem; }
+  .game-card .edition { font-size: 0.58rem; }
+  .game-card .stat { padding: 8px 4px; }
+  .game-card .stat strong { font-size: 1.15rem; }
+  .game-card .stat span { margin-top: 4px; font-size: 0.58rem; }
+  .game-card .description { font-size: 0.82rem; line-height: 1.3; }
+  .setup-screen, .result-screen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: #090b16ee; }
+  .setup-screen[hidden], .result-screen[hidden] { display: none !important; }
+  .setup-panel, .result-panel { width: min(100%, 520px); padding: 32px; border: 4px solid #ffd43b; border-radius: 28px; background: #fff3a3; color: #241b07; box-shadow: 0 20px 90px #000; }
+  .setup-panel h2, .result-panel h2 { margin-top: 0; font-size: 2.4rem; }
+  .setup-panel label { display: flex; align-items: center; gap: 10px; margin: 16px 0; font-weight: 800; font-size: 1.05rem; }
+  .setup-panel input[type=number] { width: 90px; padding: 8px; border: 2px solid #241b07; border-radius: 9px; font: inherit; }
+  .setup-panel small { display: block; margin-top: -8px; color: #634d20; }
+  .result-screen { z-index: 30; }
+  /* The older in-page win panel is superseded by the round result overlay. */
+  .win-screen { display: none !important; }
+  .result-panel { text-align: center; background: linear-gradient(145deg,#fff8ad,#ffab3b); }
+  .result-panel h2 { font-size: clamp(3rem, 12vw, 5.5rem); margin-bottom: 8px; }
+  .dramatic { animation: dramatic 700ms ease-in-out infinite alternate; }
+  @keyframes dramatic { from { filter: drop-shadow(0 0 0 #ffd43b); } to { filter: drop-shadow(0 0 22px #ffd43b); } }
+  @media (max-width: 1200px) { .collection { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .collection { grid-template-columns: repeat(2, minmax(0, 1fr)); } .game-card { height: 455px; } }
+</style>
+<script>
+(() => {
+  const board = document.querySelector('.collection');
+  const data = [
+    ['Charizard','Charmander','🔥🐉','Legendary'], ['Venusaur','Bulbasaur','🌿🐸','Rare'], ['Blastoise','Squirtle','💧🐢','Rare'],
+    ['Butterfree','Caterpie','🦋🐛','Common'], ['Beedrill','Weedle','🐝🐛','Common'], ['Pidgeot','Pidgey','🦅🐦','Rare'],
+    ['Raichu','Pichu','⚡🐭','Rare'], ['Gengar','Gastly','👻💨','Rare'], ['Dragonite','Dratini','🐲🐉','Legendary']
+  ];
+  const oldHeader = board.querySelector('.game-header');
+  board.innerHTML = '';
+  board.append(oldHeader);
+  const status = oldHeader.querySelector('.game-status');
+  const cards = [];
+  data.forEach(([evolution, first, emoji, rarity], pair) => {
+    [evolution, first].forEach((name, index) => {
+      const card = document.createElement('article');
+      card.className = 'card game-card ' + (index ? 'charmander' : '');
+      card.dataset.pair = pair;
+      card.innerHTML = `<div class="card-inner"><header class="name-banner"><h1>${name}</h1><span class="type">Mythical Creature</span></header><section class="image-area"><div class="pokemon" role="img" aria-label="${name}">${emoji}</div></section><section class="content"><div class="rarity-row"><span class="rarity">${rarity}</span><span class="edition">MYTHICAL CREATURES ✦</span></div><div class="stats"><div class="stat"><strong>${70 + pair * 3 + index}</strong><span>Power</span></div><div class="stat"><strong>${76 + pair * 2}</strong><span>Speed</span></div><div class="stat"><strong>${82 + pair}</strong><span>Creativity</span></div></div><p class="description">${name} brings a unique spark of courage and mystery to the mythical creatures collection.</p></section></div><div class="card-back">★</div>`;
+      card.tabIndex = 0; card.setAttribute('role','button');
+      board.append(card); cards.push(card);
+    });
+  });
+  const setup = document.createElement('section'); setup.className = 'setup-screen';
+  setup.innerHTML = `<div class="setup-panel"><h2>Mythical Match</h2><p>Choose your challenge before you begin.</p><label><input id="timed" type="checkbox"> Timed challenge</label><label>Minutes <input id="minutes" type="number" min="1" max="30" value="5"></label><small>Leave timed challenge off to play without a clock.</small><label><input id="moves-mode" type="checkbox"> Fewest moves mode</label><label><input id="boss-mode" type="checkbox"> Boss round at the end</label><button class="reset-button" id="start-game" type="button">Start Game</button></div>`;
+  document.body.append(setup);
+  const result = document.createElement('section'); result.className = 'result-screen'; result.hidden = true;
+  result.innerHTML = `<div class="result-panel"><div class="win-icon">🏆✨</div><h2 id="result-title">You Won!</h2><p id="result-text"></p><button class="reset-button" id="new-game" type="button">New Game &amp; Reshuffle</button></div>`; document.body.append(result);
+  let first = null, locked = false, matches = 0, moves = 0, seconds = 0, timer;
+  const timerDisplay = document.querySelector('#timer-display');
+  function shuffle() { cards.sort(() => Math.random() - .5).forEach(c => board.append(c)); }
+  function reveal(card) {
+    if (locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    card.classList.add('flipped');
+    if (!first) { first = card; return; }
+    locked = true; const second = card; moves++;
+    if (first.dataset.pair === second.dataset.pair) { first.classList.add('matched'); second.classList.add('matched'); matches++; first = null; locked = false; if (matches >= 7) cards.filter(c => !c.classList.contains('matched')).forEach(c => c.classList.add('dramatic')); if (matches === 9) finish(true); }
+    else { setTimeout(() => { first.classList.remove('flipped'); second.classList.remove('flipped'); first = null; locked = false; }, 750); }
+  }
+  function finish(won) { clearInterval(timer); timer = null; setup.hidden = true; setup.style.display = 'none'; timerDisplay.textContent = won ? 'Round complete' : 'Time is up'; result.hidden = false; result.style.display = 'grid'; result.querySelector('#result-title').textContent = won ? 'You Won!' : 'You Lost'; result.querySelector('#result-text').textContent = won ? `All 9 pairs found in ${moves} moves${document.querySelector('#timed').checked ? ` with ${seconds} seconds left` : ''}!` : 'The clock reached zero before all matches were found.'; }
+  function start() { clearInterval(timer); timer = null; setup.hidden = true; setup.style.display = 'none'; result.hidden = true; result.style.display = 'none'; first = null; locked = false; matches = 0; moves = 0; seconds = 0; cards.forEach(c => c.classList.remove('flipped','matched','dramatic')); shuffle(); const timed = document.querySelector('#timed').checked; if (timed) { seconds = Math.max(1, Number(document.querySelector('#minutes').value) * 60); timerDisplay.textContent = `Time left: ${formatTime(seconds)}`; timer = setInterval(() => { if (seconds <= 0) return finish(false); seconds -= 1; timerDisplay.textContent = `Time left: ${formatTime(seconds)}`; if (seconds === 0) finish(false); }, 1000); } else { timerDisplay.textContent = 'No time limit'; } status.textContent = 'Find all 9 pairs.'; }
+  function formatTime(value) { const minutes = Math.floor(value / 60); const secs = String(value % 60).padStart(2, '0'); return `${minutes}:${secs}`; }
+  cards.forEach(c => { c.addEventListener('click', () => reveal(c)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(c); } }); });
+  function returnToSetup() {
+    clearInterval(timer);
+    timer = null;
+    first = null;
+    locked = false;
+    matches = 0;
+    moves = 0;
+    seconds = 0;
+    cards.forEach(card => card.classList.remove('flipped', 'matched', 'dramatic'));
+    shuffle();
+    result.hidden = true;
+    result.style.display = 'none';
+    setup.hidden = false;
+    setup.style.display = 'grid';
+    timerDisplay.textContent = 'No time limit';
+    status.textContent = 'Choose a mode to begin.';
+  }
+
+  document.querySelector('#start-game').onclick = start;
+  document.querySelector('#new-game').onclick = returnToSetup;
+  document.querySelector('#reset-game').onclick = returnToSetup;
+})();
+</script>
 </body>
 </html>
