@@ -528,18 +528,26 @@
     shuffleCards();
   </script>
 <style>
-  .collection { width: min(100%, 1500px); grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .game-card { height: 455px; }
-  .game-card .image-area { min-height: 145px; }
-  .game-card .pokemon { font-size: 5.5rem; }
-  .game-card .content { padding: 12px; }
-  .game-card .rarity-row { margin-bottom: 10px; }
-  .game-card .rarity { padding: 5px 9px; font-size: 0.68rem; }
+  .collection { width: min(100%, 1400px); grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .game-card { height: 360px; }
+  .game-card .image-area { min-height: 112px; }
+  .game-card .pokemon { font-size: 4.4rem; }
+  .game-card .content { padding: 9px; }
+  .game-card .rarity-row { margin-bottom: 7px; }
+  .game-card .rarity { padding: 4px 7px; font-size: 0.6rem; }
   .game-card .edition { font-size: 0.58rem; }
-  .game-card .stat { padding: 8px 4px; }
-  .game-card .stat strong { font-size: 1.15rem; }
-  .game-card .stat span { margin-top: 4px; font-size: 0.58rem; }
-  .game-card .description { font-size: 0.82rem; line-height: 1.3; }
+  .game-card .stat { padding: 5px 3px; }
+  .game-card .stat strong { font-size: 1rem; }
+  .game-card .stat span { margin-top: 3px; font-size: 0.5rem; }
+  .game-card .description { font-size: 0.7rem; line-height: 1.2; }
+  @media (max-width: 1100px) {
+    .collection { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .collection { grid-template-columns: minmax(0, 390px); }
+    .game-card { height: 430px; }
+    .game-card .image-area { min-height: 150px; }
+  }
   .setup-screen, .result-screen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: #090b16ee; }
   .setup-screen[hidden], .result-screen[hidden] { display: none !important; }
   .setup-panel, .result-panel { width: min(100%, 520px); padding: 32px; border: 4px solid #ffd43b; border-radius: 28px; background: #fff3a3; color: #241b07; box-shadow: 0 20px 90px #000; }
