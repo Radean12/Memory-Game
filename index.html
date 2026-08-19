@@ -528,18 +528,22 @@
     shuffleCards();
   </script>
 <style>
-  .collection { width: min(100%, 1400px); grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-  .game-card { height: 360px; }
-  .game-card .image-area { min-height: 112px; }
-  .game-card .pokemon { font-size: 4.4rem; }
-  .game-card .content { padding: 9px; }
-  .game-card .rarity-row { margin-bottom: 7px; }
-  .game-card .rarity { padding: 4px 7px; font-size: 0.6rem; }
+  body { padding: 10px; }
+  .collection { width: min(100%, 1400px); grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .game-header { gap: 8px; }
+  .game-header p { margin-top: 2px; font-size: 0.78rem; }
+  .reset-button { margin-top: 5px; padding: 6px 10px; font-size: 0.82rem; }
+  .game-card { height: 300px; }
+  .game-card .image-area { min-height: 92px; }
+  .game-card .pokemon { font-size: 3.6rem; }
+  .game-card .content { padding: 7px; }
+  .game-card .rarity-row { margin-bottom: 5px; }
+  .game-card .rarity { padding: 3px 6px; font-size: 0.54rem; }
   .game-card .edition { font-size: 0.58rem; }
-  .game-card .stat { padding: 5px 3px; }
-  .game-card .stat strong { font-size: 1rem; }
+  .game-card .stat { padding: 4px 2px; }
+  .game-card .stat strong { font-size: 0.9rem; }
   .game-card .stat span { margin-top: 3px; font-size: 0.5rem; }
-  .game-card .description { font-size: 0.7rem; line-height: 1.2; }
+  .game-card .description { font-size: 0.64rem; line-height: 1.15; }
   @media (max-width: 1100px) {
     .collection { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
